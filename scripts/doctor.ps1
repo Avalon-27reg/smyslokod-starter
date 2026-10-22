@@ -40,7 +40,11 @@ Check-Path "AGENTS.md"            "AGENTS.md"
 Check-Path "START_HERE.md"        "START_HERE.md"
 Check-Path "README.md"            "README.md"
 Check-Path "LICENSE"              "LICENSE"
-Check-Path "business/INDEX.md"    "business/INDEX.md"
+if (-not (Test-Path "business/INDEX.md") -and (Test-Path ".gitignore") -and (Select-String -Path ".gitignore" -Pattern '^/business/$' -Quiet)) {
+  Write-Warn2 "business/INDEX.md is missing and /business/ is in .gitignore - restore business/ from your backup or create the core from templates/business/INDEX.md"
+} else {
+  Check-Path "business/INDEX.md"    "business/INDEX.md"
+}
 Check-Path "plans/TEMPLATE.md"    "plans/TEMPLATE.md"
 Check-Path "retrospectives/TEMPLATE.md" "retrospectives/TEMPLATE.md"
 Check-Path ".claude/settings.json" ".claude/settings.json"
@@ -48,6 +52,14 @@ Check-Path ".claude/rules"        ".claude/rules"
 Check-Path ".claude/agents"       ".claude/agents"
 Check-Path ".claude/skills"       ".claude/skills"
 Check-Path "docs/prompts/INDEX.md" "docs/prompts/INDEX.md"
+Check-Path "docs/workflow.md"     "docs/workflow.md"
+Check-Path "templates/business/"  "templates/business"
+Check-Path "CONTEXT.md"           "CONTEXT.md"
+if ((Test-Path "CLAUDE.md") -and (Select-String -Path "CLAUDE.md" -Pattern '^@docs/workflow\.md' -Quiet)) {
+  Write-Ok "CLAUDE.md imports docs/workflow.md"
+} else {
+  Write-Bad "CLAUDE.md has no @docs/workflow.md line - Claude Code will not load the process"
+}
 
 Write-Host ""
 Write-Host "* Git hooks"
@@ -71,7 +83,7 @@ if (Test-Path "package.json") { Write-Info "package.json found - Node stack inst
 elseif ((Test-Path "pyproject.toml") -or (Test-Path "requirements.txt")) { Write-Info "Python stack detected" }
 elseif (Test-Path "Cargo.toml") { Write-Info "Rust stack detected" }
 elseif (Test-Path "go.mod") { Write-Info "Go stack detected" }
-else { Write-Info "Stack not chosen yet - run the bootstrap prompt from START_HERE.md" }
+else { Write-Info "Stack not chosen yet - tell the agent what you have (START_HERE.md)" }
 
 Write-Host ""
 Write-Host "Result:"
