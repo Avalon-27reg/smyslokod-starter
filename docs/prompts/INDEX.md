@@ -14,7 +14,8 @@
 | [setup-ai-clone.md](./setup-ai-clone.md) | Заполнить базовый второй мозг `ai-clone/` (роль, тон, стоп-слова, принципы) за 5-7 вопросов | 10-15 мин |
 | [add-mastery.md](./add-mastery.md) | Собрать новую область мастерства в `mastery/` под свою работу (продажи, тексты, финансы и т.д.) | 10-20 мин |
 | [add-rule.md](./add-rule.md) | Зафиксировать ошибку агента коротким правилом в `ai-clone/feedback/` | 1-2 мин |
-| [import-existing-project.md](./import-existing-project.md) | Есть код или документ архитектуры: ядро и `CLAUDE.md` заполняются по ним и 5-7 вопросам (режим IMPORT) | 30-60 мин |
+| [import-existing-project.md](./import-existing-project.md) | Есть код или документ архитектуры: скрытые расхождения, ядро и `CLAUDE.md` по коду и 5-7 вопросам (режим IMPORT) | 30-60 мин |
+| [design-architecture.md](./design-architecture.md) | Спроектировать архитектуру по 7 опорам (сущности, модули, 2 альтернативы, пороги нагрузки, двойное списание) + сравнить 2 независимых варианта | 20-40 мин |
 | [create-business-brain.md](./create-business-brain.md) | Проект есть, `business/` пустой или устарел - собрать по свободному рассказу | по объёму |
 | [grill-idea.md](./grill-idea.md) | Идея есть, но нечёткая: интервью в 3 круга до проверяемого результата | 30-60 мин |
 
@@ -24,6 +25,7 @@
 | --- | --- |
 | [start-session.md](./start-session.md) | «Продолжаем»: найти активный план, сверить checkpoint с фактами, продолжить |
 | [end-session.md](./end-session.md) | В конце сессии: checkpoint, точечно `business/` и `CONTEXT.md`, ретроспектива при уроке |
+| [cleanup-project.md](./cleanup-project.md) | Безопасная уборка временных файлов, разбор устаревшего в `archive/` и сжатие разросшихся документов |
 
 ### По типу задачи
 
@@ -37,6 +39,7 @@
 | [debug-bug.md](./debug-bug.md) | Систематический цикл отладки бага |
 | [visual-review.md](./visual-review.md) | Визуальный обзор UI-экрана или макета через `ux-designer` |
 | [deploy-project.md](./deploy-project.md) | Деплой на Vercel / Railway / Amvera: 4 пункта и чек-лист |
+| [production-readiness.md](./production-readiness.md) | Коммерческая приёмка: оплаты (закрытая вкладка + повторный вебхук), OTP, CRM-фильтр, изоляция AI-бота, 3 роли, сравнение платёжек |
 | [install-skill-safely.md](./install-skill-safely.md) | Проверить скилл, MCP или пакет до установки: безопасно / подозрительно / опасно |
 
 ## Типовые сценарии

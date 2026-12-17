@@ -25,9 +25,9 @@
 | `.claude/skills/` | 15 скиллов: `project-bootstrap`, `grill-me`, `bulletproof`, `plan-audit`, `plan-execute`, `premerge-check` (+ `floor-guard.mjs`), `diagnose`, `tdd`, `observability`, `codebase-design`, `domain-modeling`, `unslop`, `eli5`, `retro`, `writing-for-agents` |
 | `.claude/settings.json` | Разрешения: запрет на чтение `.env`, `rm -rf`, force-push; запрос на commit и push |
 | `.githooks/` | pre-push (защита main от force-push) и pre-commit (блок коммита `.env` и API-ключей) |
-| `docs/prompts/` | 18 готовых промптов под типовые сценарии, карта в `docs/prompts/INDEX.md` |
-| `docs/architecture/`, `docs/decisions/` | Канонический документ архитектуры и записи решений (ADR) |
-| `docs/deployment/` | Инструкции по Vercel / Railway / Amvera (152-ФЗ) |
+| `docs/prompts/` | 21 готовый промпт под типовые сценарии, карта в `docs/prompts/INDEX.md` |
+| `docs/architecture/`, `docs/decisions/` | Канонический документ архитектуры (4-вопросный гейт, сущности, модули, пороги роста, 8-пунктовый чек-лист) и записи решений (ADR) |
+| `docs/deployment/` | Инструкции по Vercel / Railway / Amvera (152-ФЗ) + справочник по VPS, Redis, нагрузке и бэкапам (`vps-and-backups.md`) |
 | `scripts/` | doctor (диагностика окружения) и install-hooks |
 | `START_HERE.md` | Первый запуск |
 | `CLAUDE.md` / `AGENTS.md` | Карта проекта для Claude Code и вход для Codex |
@@ -104,13 +104,13 @@ flowchart LR
 
 ---
 
-## Готовые промпты (18 штук)
+## Готовые промпты (21 штука)
 
 См. `docs/prompts/INDEX.md`. Группы:
 
-- **Старт и настройка под себя:** bootstrap-project, setup-ai-clone, add-mastery, add-rule, import-existing-project, create-business-brain, grill-idea.
-- **Каждый день:** start-session («продолжаем»), end-session.
-- **По типу задачи:** create-feature-plan, audit-and-execute-plan, run-critique (ревью с судьёй), stress-test, add-tdd-feature, debug-bug, visual-review, deploy-project, install-skill-safely.
+- **Старт и настройка под себя:** bootstrap-project, setup-ai-clone, add-mastery, add-rule, import-existing-project, design-architecture, create-business-brain, grill-idea.
+- **Каждый день:** start-session («продолжаем»), end-session, cleanup-project.
+- **По типу задачи:** create-feature-plan, audit-and-execute-plan, run-critique (ревью с судьёй), stress-test, add-tdd-feature, debug-bug, visual-review, deploy-project, production-readiness, install-skill-safely.
 
 ---
 
