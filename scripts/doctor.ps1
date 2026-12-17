@@ -45,12 +45,19 @@ if (-not (Test-Path "business/INDEX.md") -and (Test-Path ".gitignore") -and (Sel
 } else {
   Check-Path "business/INDEX.md"    "business/INDEX.md"
 }
+if (-not (Test-Path "ai-clone/INDEX.md") -and (Test-Path ".gitignore") -and (Select-String -Path ".gitignore" -Pattern '^/ai-clone/$' -Quiet)) {
+  Write-Warn2 "ai-clone/INDEX.md is missing and /ai-clone/ is in .gitignore - restore ai-clone/ from your backup if needed"
+} else {
+  Check-Path "ai-clone/INDEX.md"    "ai-clone/INDEX.md"
+}
+Check-Path "mastery/INDEX.md"     "mastery/INDEX.md"
 Check-Path "plans/TEMPLATE.md"    "plans/TEMPLATE.md"
 Check-Path "retrospectives/TEMPLATE.md" "retrospectives/TEMPLATE.md"
 Check-Path ".claude/settings.json" ".claude/settings.json"
 Check-Path ".claude/rules"        ".claude/rules"
 Check-Path ".claude/agents"       ".claude/agents"
 Check-Path ".claude/skills"       ".claude/skills"
+Check-Path "floor-guard.mjs"      ".claude/skills/premerge-check/scripts/floor-guard.mjs"
 Check-Path "docs/prompts/INDEX.md" "docs/prompts/INDEX.md"
 Check-Path "docs/workflow.md"     "docs/workflow.md"
 Check-Path "templates/business/"  "templates/business"

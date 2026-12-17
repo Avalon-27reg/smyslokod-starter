@@ -50,12 +50,19 @@ if [ ! -e "business/INDEX.md" ] && [ -f .gitignore ] && tr -d '\r' < .gitignore 
 else
   check_path "business/INDEX.md" "business/INDEX.md"
 fi
+if [ ! -e "ai-clone/INDEX.md" ] && [ -f .gitignore ] && tr -d '\r' < .gitignore | grep -qx '/ai-clone/'; then
+  printf "  ${YELLOW}!${RESET} ai-clone/INDEX.md нет, а /ai-clone/ в .gitignore - восстановите ai-clone/ из своей копии при необходимости\n"; warn=$((warn+1))
+else
+  check_path "ai-clone/INDEX.md" "ai-clone/INDEX.md"
+fi
+check_path "mastery/INDEX.md" "mastery/INDEX.md"
 check_path "plans/TEMPLATE.md" "plans/TEMPLATE.md"
 check_path "retrospectives/TEMPLATE.md" "retrospectives/TEMPLATE.md"
 check_path ".claude/settings.json" ".claude/settings.json"
 check_path ".claude/rules/" ".claude/rules"
 check_path ".claude/agents/" ".claude/agents"
 check_path ".claude/skills/" ".claude/skills"
+check_path "floor-guard.mjs" ".claude/skills/premerge-check/scripts/floor-guard.mjs"
 check_path "docs/prompts/INDEX.md" "docs/prompts/INDEX.md"
 check_path "docs/workflow.md" "docs/workflow.md"
 check_path "templates/business/" "templates/business"

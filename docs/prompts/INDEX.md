@@ -6,11 +6,14 @@
 
 ## Карта по сценариям
 
-### Старт проекта
+### Старт проекта и настройка под себя
 
 | Промпт | Когда | Время |
 | --- | --- | --- |
 | [bootstrap-project.md](./bootstrap-project.md) | Есть идея: ядро `business/INDEX.md`, глубина по риску, стек, первый план. Обычно не нужен: в свежем шаблоне агент предлагает старт сам | 15-120 мин по глубине |
+| [setup-ai-clone.md](./setup-ai-clone.md) | Заполнить базовый второй мозг `ai-clone/` (роль, тон, стоп-слова, принципы) за 5-7 вопросов | 10-15 мин |
+| [add-mastery.md](./add-mastery.md) | Собрать новую область мастерства в `mastery/` под свою работу (продажи, тексты, финансы и т.д.) | 10-20 мин |
+| [add-rule.md](./add-rule.md) | Зафиксировать ошибку агента коротким правилом в `ai-clone/feedback/` | 1-2 мин |
 | [import-existing-project.md](./import-existing-project.md) | Есть код или документ архитектуры: ядро и `CLAUDE.md` заполняются по ним и 5-7 вопросам (режим IMPORT) | 30-60 мин |
 | [create-business-brain.md](./create-business-brain.md) | Проект есть, `business/` пустой или устарел - собрать по свободному рассказу | по объёму |
 | [grill-idea.md](./grill-idea.md) | Идея есть, но нечёткая: интервью в 3 круга до проверяемого результата | 30-60 мин |
@@ -27,6 +30,7 @@
 | Промпт | Когда |
 | --- | --- |
 | [create-feature-plan.md](./create-feature-plan.md) | План результата для M или L: сначала поиск действующего плана |
+| [audit-and-execute-plan.md](./audit-and-execute-plan.md) | Полный конвейер для готового плана: `plan-audit` → `plan-execute` → `premerge-check` |
 | [run-critique.md](./run-critique.md) | Ревью плана рецензентами по риску и судья - до одобрения |
 | [stress-test.md](./stress-test.md) | 10 причин провала перед важным шагом: деплой, запуск продаж, демо, смена цены |
 | [add-tdd-feature.md](./add-tdd-feature.md) | Чистая функция или бизнес-правило через Red-Green-Refactor |

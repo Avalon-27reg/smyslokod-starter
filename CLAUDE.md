@@ -21,18 +21,20 @@
 ## 3. Структура репозитория
 
 ```
+ai-clone/INDEX.md       # базовый второй мозг владельца: роль, тон, стоп-слова, feedback/
+mastery/INDEX.md        # совет директоров: 4 области (vibecoding, programmer, positioning, access-control)
 business/INDEX.md       # ядро бизнес-контекста; разделы появляются по мере данных
 templates/business/     # формы: ядро INDEX.md и 26 разделов в 7 блоках
 CONTEXT.md              # словарь терминов предметной области
 plans/                  # планы результатов с checkpoint
 retrospectives/         # ретроспективы
-docs/workflow.md        # процесс работы для Claude Code и Codex
+docs/workflow.md        # процесс работы для Claude Code, Codex, Antigravity и Qwen
 docs/architecture/      # архитектура проекта; решения - в docs/decisions/
-docs/prompts/           # готовые промпты, карта - INDEX.md
+docs/prompts/           # 18 готовых промптов, карта - INDEX.md
 docs/deployment/        # инструкции по платформам деплоя
-.claude/rules/          # правила по темам
-.claude/agents/         # роли: researcher, architect, critic, judge, qa-tester, ux-designer
-.claude/skills/         # скиллы: project-bootstrap, diagnose, tdd, grill-me
+.claude/rules/          # 7 правил по темам
+.claude/agents/         # 6 ролей: researcher, architect, critic, judge, qa-tester, ux-designer
+.claude/skills/         # 15 скиллов разработки, планирования, аудита, качества и UI (README.md)
 .githooks/              # pre-push (защита main), pre-commit (блок секретов)
 scripts/                # doctor, install-hooks (sh + ps1)
 ```
@@ -43,9 +45,10 @@ scripts/                # doctor, install-hooks (sh + ps1)
 
 | Файл | О чём |
 |---|---|
-| `.claude/rules/security.md` | секреты и `.env`, опасные команды, скиллы и MCP, приватность `business/` |
+| `.claude/rules/security.md` | секреты и `.env`, опасные команды, скиллы и MCP, приватность `business/` и `ai-clone/` |
 | `.claude/rules/git.md` | коммиты, push, откат, хуки |
-| `.claude/rules/coding-principles.md` | 4 принципа кодинга и Anti-Rationalization |
+| `.claude/rules/coding-principles.md` | принципы кодинга, лестница переиспользования, примеры до кода, Anti-Rationalization |
+| `.claude/rules/communication.md` | вычитка ответа (5 удалений), рекомендации вместо голых вопросов, исключения из правил |
 | `.claude/rules/business-context.md` | какие файлы `business/` под какую задачу, когда создавать раздел |
 | `.claude/rules/ui-design.md` | интерфейс и вёрстка; подгружается при работе с файлами интерфейса |
 | `.claude/rules/deployment.md` | платформы и порядок деплоя; подгружается при работе с файлами деплоя |

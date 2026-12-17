@@ -2,6 +2,23 @@
 
 Значимые изменения шаблона. Формат: [Keep a Changelog](https://keepachangelog.com/ru/1.1.0/) + semver.
 
+## [2.1.0] - 2026-12-17
+
+Пополнение шаблона базовым «вторым мозгом», «советом директоров», правилами общения и полным комплектом инженерных скиллов разработки, аудита планов и премерж-проверки.
+
+### Добавлено
+- **11 новых скиллов в `.claude/skills/`** (всего 15, сводная карта в `.claude/skills/README.md`): `bulletproof` (MIT), `plan-audit`, `plan-execute`, `premerge-check` (+ механический сторож `scripts/floor-guard.mjs` и его тесты, MIT), `codebase-design` (MIT), `domain-modeling` (MIT), `observability` (MIT), `writing-for-agents` (MIT), `retro` (MIT), `unslop` (CC-BY-4.0), `eli5` (MIT).
+- **Базовый скелет `ai-clone/`:** `INDEX.md`, `role.md`, `voice/tone.md`, `voice/stop-words.md`, `principles/work.md`, `feedback/README.md` и пример правила `001-example-simple-language.md`.
+- **Стартовая папка `mastery/`:** `INDEX.md`, `README.md` и четыре области - `vibecoding/` (СмыслоКод + Зарубин), `programmer/` (12 авторов-практиков), `positioning/` (5 авторов: Райс, Траут, Мур, Данфорд, Годин) и `access-control/` (3 стандарта: RBAC96, Zanzibar, ABAC NIST).
+- **Правило `.claude/rules/communication.md`:** вычитка ответов (5 удалений), рекомендации вместо голых вопросов, исключения из правил.
+- **4 новых промпта в `docs/prompts/`:** `setup-ai-clone.md`, `add-rule.md`, `add-mastery.md`, `audit-and-execute-plan.md` (всего 18).
+
+### Изменено
+- `.claude/rules/coding-principles.md`: добавлены лестница переиспользования, маркер `shortcut:`, таблица примеров «вход - выход» до кода, «спроектируй дважды», тест от красного и правило «непроведённое = красное».
+- `.claude/rules/security.md`: проверка приватности в публичных репозиториях расширена на `ai-clone/` наравне с `business/`.
+- `AGENTS.md` и `CLAUDE.md`: подключены `ai-clone/`, `mastery/`, `communication.md` и все 15 скиллов для Claude Code, OpenAI Codex, Google Antigravity и Qwen Code.
+- `scripts/doctor.sh` и `scripts/doctor.ps1`: добавлены проверки `ai-clone/INDEX.md`, `mastery/INDEX.md` и `floor-guard.mjs`.
+
 ## [2.0.0] - 2026-10-21
 
 Процесс перестроен по логике [claude-code-starter](https://github.com/artemiimillier/claude-code-starter) v1.1.0 (MIT, 11.09.2026); сохранены агенты, правила, хуки, размеры S/M/L, 10 причин провала, Challenge Loop и Self-Audit этого шаблона. Тексты написаны заново.

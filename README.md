@@ -4,7 +4,7 @@
 
 **Стек-агностично.** Шаблон не привязан к Next.js, Python, боту или mobile. Стек выбирается на старте, методология уже на месте.
 
-**Один процесс для двух агентов.** `docs/workflow.md` - единственный источник процесса: Claude Code подгружает его через `CLAUDE.md`, Codex читает по ссылке из `AGENTS.md`.
+**Один процесс для всех агентов.** `docs/workflow.md` - единственный источник процесса: Claude Code подгружает его через `CLAUDE.md`, а OpenAI Codex, Google Antigravity и Qwen Code читают по ссылке из `AGENTS.md`.
 
 ---
 
@@ -13,17 +13,19 @@
 | Папка / файл | Зачем |
 | --- | --- |
 | `docs/workflow.md` | Процесс работы: старт по фактам, план на результат, ревью с судьёй, исполнение одобренного плана, 4 пункта перед push |
+| `ai-clone/` | Базовый «второй мозг» владельца: роль (`role.md`), тон, стоп-слова, рабочие принципы и папка `feedback/` для правил из ошибок |
+| `mastery/` | «Личный совет директоров»: 4 стартовые области - `vibecoding/` (СмыслоКод + Зарубин), `programmer/` (12 практиков), `positioning/` (5 авторов) и `access-control/` (RBAC, Zanzibar, ABAC) |
 | `business/INDEX.md` | Ядро бизнес-контекста: проект, аудитория, проблема, цель, ограничения, приватность |
 | `templates/business/` | Форма ядра и 26 форм разделов в 7 блоках: компания, продукты, аудитория, цели, экономика, маркетинг, активы. Файл раздела появляется в `business/`, когда для него есть данные |
 | `CONTEXT.md` | Словарь терминов предметной области: одно понятие - одно слово |
 | `plans/` | План результата: границы и полномочия, лимиты, 10 причин провала, Challenge Loop, ревью и судья, фазы, checkpoint, Self-Audit |
 | `retrospectives/` | Уроки после закрытия плана |
-| `.claude/rules/` | 6 правил: безопасность, git, принципы кодинга, бизнес-контекст, UI, деплой |
+| `.claude/rules/` | 7 правил: безопасность, git, принципы кодинга, общение с пользователем, бизнес-контекст, UI, деплой |
 | `.claude/agents/` | 6 ролей: researcher, architect, critic, judge, qa-tester, ux-designer |
-| `.claude/skills/` | 4 скилла: project-bootstrap (старт по идее, коду или архитектуре), diagnose, tdd, grill-me |
+| `.claude/skills/` | 15 скиллов: `project-bootstrap`, `grill-me`, `bulletproof`, `plan-audit`, `plan-execute`, `premerge-check` (+ `floor-guard.mjs`), `diagnose`, `tdd`, `observability`, `codebase-design`, `domain-modeling`, `unslop`, `eli5`, `retro`, `writing-for-agents` |
 | `.claude/settings.json` | Разрешения: запрет на чтение `.env`, `rm -rf`, force-push; запрос на commit и push |
 | `.githooks/` | pre-push (защита main от force-push) и pre-commit (блок коммита `.env` и API-ключей) |
-| `docs/prompts/` | 14 готовых промптов под типовые сценарии, карта в `docs/prompts/INDEX.md` |
+| `docs/prompts/` | 18 готовых промптов под типовые сценарии, карта в `docs/prompts/INDEX.md` |
 | `docs/architecture/`, `docs/decisions/` | Канонический документ архитектуры и записи решений (ADR) |
 | `docs/deployment/` | Инструкции по Vercel / Railway / Amvera (152-ФЗ) |
 | `scripts/` | doctor (диагностика окружения) и install-hooks |
@@ -102,13 +104,13 @@ flowchart LR
 
 ---
 
-## Готовые промпты (14 штук)
+## Готовые промпты (18 штук)
 
 См. `docs/prompts/INDEX.md`. Группы:
 
-- **Старт:** bootstrap-project, import-existing-project, create-business-brain, grill-idea.
+- **Старт и настройка под себя:** bootstrap-project, setup-ai-clone, add-mastery, add-rule, import-existing-project, create-business-brain, grill-idea.
 - **Каждый день:** start-session («продолжаем»), end-session.
-- **По типу задачи:** create-feature-plan, run-critique (ревью с судьёй), stress-test, add-tdd-feature, debug-bug, visual-review, deploy-project, install-skill-safely.
+- **По типу задачи:** create-feature-plan, audit-and-execute-plan, run-critique (ревью с судьёй), stress-test, add-tdd-feature, debug-bug, visual-review, deploy-project, install-skill-safely.
 
 ---
 
